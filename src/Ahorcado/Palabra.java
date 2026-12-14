@@ -30,4 +30,26 @@ public class Palabra {
         }
         System.out.println("Palabra: " + linea);
     }
+    
+ // Devuelve true si la letra estaba en la palabra
+    public boolean revelar(char letra) {
+        boolean acierto = false;
+        for (int i = 0; i < texto.length(); i++) {
+            if (texto.charAt(i) == letra) {
+                oculta[i] = letra;
+                acierto = true;
+            }
+        }
+        return acierto;
+    }
+
+    // Devuelve true si ya no queda ningun guion
+    public boolean estaCompleta() {
+        for (int i = 0; i < oculta.length; i++) {
+            if (oculta[i] == '_') {
+                return false;
+            }
+        }
+        return true;
+    }
 }
