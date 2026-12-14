@@ -52,4 +52,8 @@ public class Palabra {
         }
         return true;
     }
+    //Devuelve la palabra completa
+    public String getTexto() {
+        return texto;
+    }
 }

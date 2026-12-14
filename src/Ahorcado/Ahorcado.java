@@ -48,6 +48,13 @@ public class Ahorcado {
 
         Dibujo.dibujar(fallos);
         palabra.mostrar();
+        
+     // Fin de la partida: se informa de victoria o derrota
+        if (palabra.estaCompleta()) {
+            System.out.println("Has ganado. La palabra era: " + palabra.getTexto());
+        } else {
+            System.out.println("Has perdido. La palabra era: " + palabra.getTexto());
+        }
     }
 
 }
