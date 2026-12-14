@@ -39,6 +39,6 @@ public class Ahorcado {
         for (int i = 0; i < oculta.length; i++) {
             texto = texto + oculta[i] + " ";
         }
-        System.out.println("Palabra: " + texto);
+        System.out.println("Palabra: " + texto); 
     }
 }
