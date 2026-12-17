@@ -13,6 +13,7 @@ public class Palabra {
 
     private String texto;   // la palabra completa
     private char[] oculta;  // la palabra con guiones
+    private String probadas = "";  // letras ya introducidas
 
     // Elige una palabra al azar del conjunto predefinido
     public Palabra() {
@@ -45,8 +46,14 @@ public class Palabra {
         System.out.println("Palabra: " + linea);
     }
 
+    // Devuelve true si la letra ya se habia introducido antes
+    public boolean yaProbada(char letra) {
+        return probadas.indexOf(letra) >= 0;
+    }
+
     // Devuelve true si la letra estaba en la palabra
     public boolean revelar(char letra) {
+        probadas = probadas + letra;
         boolean acierto = false;
         for (int i = 0; i < texto.length(); i++) {
             if (texto.charAt(i) == letra) {
