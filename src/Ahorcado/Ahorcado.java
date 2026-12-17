@@ -49,7 +49,9 @@ public class Ahorcado {
             }
 
             char letra = pedirLetra(teclado);
-            if (palabra.revelar(letra)) {
+            if (palabra.yaProbada(letra)) {
+                System.out.println("Ya has probado esa letra. No cuenta como fallo.");
+            } else if (palabra.revelar(letra)) {
                 System.out.println("Bien, la letra esta en la palabra.");
             } else {
                 System.out.println("Esa letra no esta en la palabra.");
