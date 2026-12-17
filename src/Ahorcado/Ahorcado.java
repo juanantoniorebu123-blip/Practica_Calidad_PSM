@@ -59,7 +59,7 @@ public class Ahorcado {
                 letrasFalladas = letrasFalladas + letra + " ";
             }
         }
-
+        
         Dibujo.dibujar(fallos);
         palabra.mostrar();
 

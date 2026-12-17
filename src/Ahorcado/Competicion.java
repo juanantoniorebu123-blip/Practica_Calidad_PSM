@@ -41,16 +41,29 @@ public class Competicion {
         }
     }
 
-    // Pide el nombre de un jugador (si se deja vacio, se usa uno por defecto)
     static String pedirNombre(Scanner teclado, String porDefecto) {
-        System.out.print("Nombre de " + porDefecto + ": ");
-        String nombre = teclado.nextLine().trim();
-        if (nombre.length() == 0) {
-            nombre = porDefecto;
+        while (true) {
+            System.out.print("Nombre de " + porDefecto + ": ");
+            String nombre = teclado.nextLine().trim();
+            if (esNombreValido(nombre)) {
+                return nombre;
+            }
+            System.out.println("Ese nombre no es valido.");
         }
-        return nombre;
     }
 
+    static boolean esNombreValido(String nombre) {
+        boolean tieneLetra = false;
+        for (int i = 0; i < nombre.length(); i++) {
+            char c = nombre.charAt(i);
+            if (Character.isLetter(c)) {
+                tieneLetra = true;
+            } else if (c != ' ') {
+                return false;
+            }
+        }
+        return tieneLetra;
+    }
     static void jugar(Scanner teclado) {
         String jugador1 = pedirNombre(teclado, "Jugador 1");
         String jugador2 = pedirNombre(teclado, "Jugador 2");
