@@ -1,7 +1,11 @@
 package Ahorcado;
+
 import java.util.Random;
+
+// Clase que representa la palabra del juego
 public class Palabra {
-	// Conjunto predefinido de palabras
+
+    // Conjunto predefinido de palabras
     static String[] palabras = {
         "ordenador", "teclado", "programa", "variable", "compilador",
         "funcion", "metodo", "clase", "objeto", "repositorio"
@@ -10,16 +14,26 @@ public class Palabra {
     private String texto;   // la palabra completa
     private char[] oculta;  // la palabra con guiones
 
-    // Elige una palabra al azar y crea un guion por cada letra
+    // Elige una palabra al azar del conjunto predefinido
     public Palabra() {
-        Random azar = new Random();
-        int posicion = azar.nextInt(palabras.length);
-        texto = palabras[posicion];
+        this(elegirAlAzar());
+    }
 
-        oculta = new char[texto.length()];
+    // Usa la palabra que propone un jugador (modo competicion)
+    public Palabra(String texto) {
+        this.texto = texto.toLowerCase();
+
+        oculta = new char[this.texto.length()];
         for (int i = 0; i < oculta.length; i++) {
             oculta[i] = '_';
         }
+    }
+
+    // Devuelve una palabra al azar del conjunto predefinido
+    private static String elegirAlAzar() {
+        Random azar = new Random();
+        int posicion = azar.nextInt(palabras.length);
+        return palabras[posicion];
     }
 
     // Muestra la palabra separando las letras con espacios
@@ -30,8 +44,8 @@ public class Palabra {
         }
         System.out.println("Palabra: " + linea);
     }
-    
- // Devuelve true si la letra estaba en la palabra
+
+    // Devuelve true si la letra estaba en la palabra
     public boolean revelar(char letra) {
         boolean acierto = false;
         for (int i = 0; i < texto.length(); i++) {
@@ -52,7 +66,8 @@ public class Palabra {
         }
         return true;
     }
-    //Devuelve la palabra completa
+
+    // Devuelve la palabra completa
     public String getTexto() {
         return texto;
     }
